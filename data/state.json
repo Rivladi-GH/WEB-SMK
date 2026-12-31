@@ -2,7 +2,7 @@
   "meta": {
     "version": 1,
     "createdAt": "2026-11-28T15:45:31.361Z",
-    "updatedAt": "2026-12-22T10:31:14.151Z"
+    "updatedAt": "2026-12-31T09:39:28.699Z"
   },
   "users": [
     {
@@ -28,6 +28,22 @@
       "role": "guru",
       "salt": "2bcf1ce4a2fc21cdae06159f75270238",
       "hash": "0a384d19ee88e61fb448e667c36605d6bee55af183f8db0086da4eccac59a0aa"
+    },
+    {
+      "id": "u-my8abllw-a5b841",
+      "username": "admin12",
+      "name": "Admin Pusat",
+      "role": "admin",
+      "salt": "3cff7d2be29b68188f61b40ed26fa8ed",
+      "hash": "45ff623f3937910f3a001dd958dafab2bf7190a6dfa7b00d33df124f75660cf1"
+    },
+    {
+      "id": "u-tu",
+      "username": "tu",
+      "name": "Staf TU",
+      "role": "tu",
+      "salt": "8ae79487cd3e4d1e85098aeabec3e265",
+      "hash": "e03588d7ec8e533ff60ad5ca5a884ad783ce3f104d75e9be72fb5dee412af5c1"
     }
   ],
   "aps": [
@@ -444,6 +460,429 @@
   ],
   "logs": [
     {
+      "id": "log-mybdh2d7-b91fd3",
+      "ts": "2026-12-31T09:39:28.699Z",
+      "level": "info",
+      "actor": "teknisi",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-mybb9cj3-ab39ee",
+      "ts": "2026-12-31T08:37:29.391Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "net_traceroute",
+      "target": "8.8.8.8",
+      "detail": "{\"ok\":true,\"host\":\"8.8.8.8\",\"output\":\"Tracing route to 8.8.8.8 over a maximum of 8 hops\\r\\n\\r\\n  1     1 ms     1 ms     1 ms  192.168.1.1 \\r\\n  2     4 ms     3 ms     4 ms  10.96.0.1 \\r\\n  3     3 m"
+    },
+    {
+      "id": "log-mybb94sk-10a303",
+      "ts": "2026-12-31T08:37:19.364Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "net_port",
+      "target": "127.0.0.1",
+      "detail": "{\"host\":\"127.0.0.1\",\"port\":8098,\"ms\":7,\"source\":\"live\",\"ok\":true,\"state\":\"open\"}"
+    },
+    {
+      "id": "log-mybb9369-742698",
+      "ts": "2026-12-31T08:37:17.266Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "net_ping",
+      "target": "127.0.0.1",
+      "detail": "{\"ok\":true,\"host\":\"127.0.0.1\",\"latencyMs\":1,\"durationMs\":77,\"output\":\"Pinging 127.0.0.1 with 32 bytes of data:\\r\\nReply from 127.0.0.1: bytes=32 time<1ms TTL=128\\r\\n\\r\\nPing statistics for 127.0.0.1:\\"
+    },
+    {
+      "id": "log-mybaf3u0-263e52",
+      "ts": "2026-12-31T08:13:58.440Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my8bl4jt-dcaf7c",
+      "ts": "2026-12-29T06:23:20.393Z",
+      "level": "info",
+      "actor": "tu",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai tu"
+    },
+    {
+      "id": "log-my8bf6op-87456b",
+      "ts": "2026-12-29T06:18:43.225Z",
+      "level": "info",
+      "actor": "tu",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai tu"
+    },
+    {
+      "id": "log-my8bd4w0-5281e1",
+      "ts": "2026-12-29T06:17:07.584Z",
+      "level": "info",
+      "actor": "guru",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai guru"
+    },
+    {
+      "id": "log-my8b8c5r-9be6b8",
+      "ts": "2026-12-29T06:13:23.727Z",
+      "level": "info",
+      "actor": "tu",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai tu"
+    },
+    {
+      "id": "log-my8ayg2e-7a38cb",
+      "ts": "2026-12-29T06:05:42.230Z",
+      "level": "info",
+      "actor": "tu",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai tu"
+    },
+    {
+      "id": "log-my8ativw-62346b",
+      "ts": "2026-12-29T06:01:52.604Z",
+      "level": "info",
+      "actor": "admin12",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my8as3g4-ad8c63",
+      "ts": "2026-12-29T06:00:45.940Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my8arwrj-722fc7",
+      "ts": "2026-12-29T06:00:37.279Z",
+      "level": "info",
+      "actor": "guru",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai guru"
+    },
+    {
+      "id": "log-my8arvgm-fdf716",
+      "ts": "2026-12-29T06:00:35.590Z",
+      "level": "warning",
+      "actor": "tu",
+      "action": "delete_inventory",
+      "target": "INV-NET-001",
+      "detail": "Proyektor Uji TU dihapus"
+    },
+    {
+      "id": "log-my8arvgc-d0c7e6",
+      "ts": "2026-12-29T06:00:35.580Z",
+      "level": "warning",
+      "actor": "tu",
+      "action": "delete_loan",
+      "target": "Proyektor Uji TU",
+      "detail": "Riwayat pinjam Siswa Uji TU dihapus"
+    },
+    {
+      "id": "log-my8ardyk-fc9fd0",
+      "ts": "2026-12-29T06:00:12.908Z",
+      "level": "info",
+      "actor": "tu",
+      "action": "add_loan",
+      "target": "Proyektor Uji TU",
+      "detail": "1x dipinjam Siswa Uji TU (XI TJKT 1)"
+    },
+    {
+      "id": "log-my8ar99q-c45454",
+      "ts": "2026-12-29T06:00:06.830Z",
+      "level": "info",
+      "actor": "tu",
+      "action": "add_inventory",
+      "target": "INV-NET-001",
+      "detail": "Proyektor Uji TU · 2 Unit · Ruang TU"
+    },
+    {
+      "id": "log-my8ar49x-5ccd1d",
+      "ts": "2026-12-29T06:00:00.357Z",
+      "level": "info",
+      "actor": "tu",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai tu"
+    },
+    {
+      "id": "log-my8ahh1c-b19e5d",
+      "ts": "2026-12-29T05:52:30.336Z",
+      "level": "info",
+      "actor": "admin12",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my8ah17w-35cbae",
+      "ts": "2026-12-29T05:52:09.836Z",
+      "level": "info",
+      "actor": "guru",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai guru"
+    },
+    {
+      "id": "log-my8af0dj-4bafe8",
+      "ts": "2026-12-29T05:50:35.431Z",
+      "level": "info",
+      "actor": "guru",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai guru"
+    },
+    {
+      "id": "log-my8aex74-f8d48f",
+      "ts": "2026-12-29T05:50:31.312Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my8abu5m-629adf",
+      "ts": "2026-12-29T05:48:07.402Z",
+      "level": "info",
+      "actor": "admin12",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my8abllw-8e478a",
+      "ts": "2026-12-29T05:47:56.324Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "add_user",
+      "target": "admin12",
+      "detail": "Role admin"
+    },
+    {
+      "id": "log-my89v1wv-e5ef48",
+      "ts": "2026-12-29T05:35:04.303Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "import_inventory_from_ap",
+      "target": "Access Points",
+      "detail": "4 barang diimpor, 4 duplikat dilewati"
+    },
+    {
+      "id": "log-my89ommp-149b16",
+      "ts": "2026-12-29T05:30:04.561Z",
+      "level": "warning",
+      "actor": "admin",
+      "action": "delete_inventory",
+      "target": "INV-AP-005",
+      "detail": "AP Canteen dihapus"
+    },
+    {
+      "id": "log-my89old0-ebc45d",
+      "ts": "2026-12-29T05:30:02.916Z",
+      "level": "warning",
+      "actor": "admin",
+      "action": "delete_inventory",
+      "target": "INV-AP-006",
+      "detail": "AP Admin Office dihapus"
+    },
+    {
+      "id": "log-my89ojsv-2e5d4c",
+      "ts": "2026-12-29T05:30:00.895Z",
+      "level": "warning",
+      "actor": "admin",
+      "action": "delete_inventory",
+      "target": "INV-AP-002",
+      "detail": "AP Lab RPL 1 dihapus"
+    },
+    {
+      "id": "log-my89oib1-c5cd45",
+      "ts": "2026-12-29T05:29:58.957Z",
+      "level": "warning",
+      "actor": "admin",
+      "action": "delete_inventory",
+      "target": "INV-PC-001",
+      "detail": "PC Lab Computer 01 dihapus"
+    },
+    {
+      "id": "log-my89ogvw-2efac4",
+      "ts": "2026-12-29T05:29:57.116Z",
+      "level": "warning",
+      "actor": "admin",
+      "action": "delete_inventory",
+      "target": "INV-KBL-001",
+      "detail": "Kabel UTP Cat6 (Roll) dihapus"
+    },
+    {
+      "id": "log-my89og06-dd2bd2",
+      "ts": "2026-12-29T05:29:55.974Z",
+      "level": "warning",
+      "actor": "admin",
+      "action": "delete_inventory",
+      "target": "INV-AP-001",
+      "detail": "Access Point Lab TJKT dihapus"
+    },
+    {
+      "id": "log-my89of2t-87485e",
+      "ts": "2026-12-29T05:29:54.773Z",
+      "level": "warning",
+      "actor": "admin",
+      "action": "delete_inventory",
+      "target": "INV-SW-001",
+      "detail": "Switch PoE 24-Port dihapus"
+    },
+    {
+      "id": "log-my89oe3c-7615e0",
+      "ts": "2026-12-29T05:29:53.496Z",
+      "level": "warning",
+      "actor": "admin",
+      "action": "delete_inventory",
+      "target": "INV-RTR-001",
+      "detail": "Router MikroTik RB4011 dihapus"
+    },
+    {
+      "id": "log-my89ocz4-472fb8",
+      "ts": "2026-12-29T05:29:52.048Z",
+      "level": "warning",
+      "actor": "admin",
+      "action": "delete_inventory",
+      "target": "INV-TNG-001",
+      "detail": "Tang Crimping RJ45 dihapus"
+    },
+    {
+      "id": "log-my89obb2-b4abe6",
+      "ts": "2026-12-29T05:29:49.886Z",
+      "level": "warning",
+      "actor": "admin",
+      "action": "delete_inventory",
+      "target": "INV-PRJ-001",
+      "detail": "Proyektor Epson EB-X06 dihapus"
+    },
+    {
+      "id": "log-my89oa37-e94d6c",
+      "ts": "2026-12-29T05:29:48.308Z",
+      "level": "warning",
+      "actor": "admin",
+      "action": "delete_inventory",
+      "target": "INV-UPS-001",
+      "detail": "UPS APC Back-UPS 650VA dihapus"
+    },
+    {
+      "id": "log-my899t9g-c07fd6",
+      "ts": "2026-12-29T05:18:33.317Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my895jj6-ade5f0",
+      "ts": "2026-12-29T05:15:14.082Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my8942cs-8e04ff",
+      "ts": "2026-12-29T05:14:05.164Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my88pmbz-ce5de3",
+      "ts": "2026-12-29T05:02:51.215Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my88gcd4-8180a9",
+      "ts": "2026-12-29T04:55:38.392Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my88cw3u-e85844",
+      "ts": "2026-12-29T04:52:57.354Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my8829mo-bdf832",
+      "ts": "2026-12-29T04:44:41.664Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my87u3ux-20562a",
+      "ts": "2026-12-29T04:38:20.937Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my87i06h-6ecc94",
+      "ts": "2026-12-29T04:28:56.298Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my86yci7-80a088",
+      "ts": "2026-12-29T04:13:39.151Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
+      "id": "log-my86t7m4-b9f523",
+      "ts": "2026-12-29T04:09:39.532Z",
+      "level": "info",
+      "actor": "admin",
+      "action": "login",
+      "target": "server",
+      "detail": "Login sebagai admin"
+    },
+    {
       "id": "log-mxykcyjq-e0fe45",
       "ts": "2026-12-22T10:31:14.151Z",
       "level": "info",
@@ -541,1055 +980,9 @@
       "action": "login",
       "target": "server",
       "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mxiw0nbz-12f716",
-      "ts": "2026-12-11T11:13:16.319Z",
-      "level": "info",
-      "actor": "guru",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai guru"
-    },
-    {
-      "id": "log-mxit7utn-2b248b",
-      "ts": "2026-12-11T09:54:53.772Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "net_ping",
-      "target": "127.0.0.1",
-      "detail": "{\"ok\":true,\"host\":\"127.0.0.1\",\"latencyMs\":1,\"durationMs\":157,\"output\":\"Pinging 127.0.0.1 with 32 bytes of data:\\r\\nReply from 127.0.0.1: bytes=32 time<1ms TTL=128\\r\\n\\r\\nPing statistics for 127.0.0.1:"
-    },
-    {
-      "id": "log-mximruz0-076ffc",
-      "ts": "2026-12-11T06:54:29.773Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mxilb5mh-3dd1bb",
-      "ts": "2026-12-11T06:13:30.809Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx45fvsp-a26485",
-      "ts": "2026-12-01T03:40:31.033Z",
-      "level": "warning",
-      "actor": "admin",
-      "action": "block_client",
-      "target": "Kiosk-Canteen",
-      "detail": "MAC D8:3A:DD:05:05:01 diblokir"
-    },
-    {
-      "id": "log-mx45ft64-03a492",
-      "ts": "2026-12-01T03:40:27.628Z",
-      "level": "warning",
-      "actor": "admin",
-      "action": "block_client",
-      "target": "PC-MM-01",
-      "detail": "MAC D8:3A:DD:07:07:01 diblokir"
-    },
-    {
-      "id": "log-mx45fo3e-0ffb9c",
-      "ts": "2026-12-01T03:40:21.051Z",
-      "level": "warning",
-      "actor": "admin",
-      "action": "block_client",
-      "target": "Android-Siswa-02",
-      "detail": "MAC F2:11:22:33:44:02 diblokir"
-    },
-    {
-      "id": "log-mx45fg06-44c58a",
-      "ts": "2026-12-01T03:40:10.567Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "unblock_client",
-      "target": "Android-Siswa-02",
-      "detail": "MAC F2:11:22:33:44:02 dibuka"
-    },
-    {
-      "id": "log-mx41pyk8-9348ec",
-      "ts": "2026-12-01T01:56:22.712Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Staff Room",
-      "detail": "Posisi peta (39.59%, 81.95%) · zona main"
-    },
-    {
-      "id": "log-mx41pwv6-2a1395",
-      "ts": "2026-12-01T01:56:20.514Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Admin Office",
-      "detail": "Posisi peta (43.81%, 64.45%) · zona main"
-    },
-    {
-      "id": "log-mx41pvc9-6dc95c",
-      "ts": "2026-12-01T01:56:18.537Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Library",
-      "detail": "Posisi peta (62.19%, 52.78%) · zona library"
-    },
-    {
-      "id": "log-mx41pt1j-ed0b54",
-      "ts": "2026-12-01T01:56:15.559Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Lab RPL 1",
-      "detail": "Posisi peta (47.37%, 23.74%) · zona lab"
-    },
-    {
-      "id": "log-mx41pq4x-f82626",
-      "ts": "2026-12-01T01:56:11.793Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Lab Multimedia",
-      "detail": "Posisi peta (35.18%, 25.28%) · zona lab"
-    },
-    {
-      "id": "log-mx41pnr1-9265d8",
-      "ts": "2026-12-01T01:56:08.701Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Lab TJKT 1",
-      "detail": "Posisi peta (21.26%, 24.69%) · zona lab"
-    },
-    {
-      "id": "log-mx41plmz-cf94ce",
-      "ts": "2026-12-01T01:56:05.964Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Canteen",
-      "detail": "Posisi peta (21.41%, 59.93%) · zona library"
-    },
-    {
-      "id": "log-mx40od88-7268e9",
-      "ts": "2026-12-01T01:27:08.792Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx2v6fxg-fcd400",
-      "ts": "2026-11-30T06:05:28.244Z",
-      "level": "warning",
-      "actor": "guru",
-      "action": "exam_mode",
-      "target": "OFF",
-      "detail": "Mode ujian dimatikan"
-    },
-    {
-      "id": "log-mx2qaok0-fe60c1",
-      "ts": "2026-11-30T03:48:47.952Z",
-      "level": "info",
-      "actor": "guru",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai guru"
-    },
-    {
-      "id": "log-mx2pe0lw-f95a21",
-      "ts": "2026-11-30T03:23:23.924Z",
-      "level": "info",
-      "actor": "guru",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai guru"
-    },
-    {
-      "id": "log-mx2pdxl7-f4b36a",
-      "ts": "2026-11-30T03:23:20.011Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "add_lab_schedule",
-      "target": "Lab TJKT",
-      "detail": "Senin 07:00-09:30 · XII TJKT 1"
-    },
-    {
-      "id": "log-mx2pbqfz-aeee00",
-      "ts": "2026-11-30T03:21:37.439Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "add_lab_schedule",
-      "target": "Lab TJKT",
-      "detail": "Senin 07:00-09:30 · XII TJKT 1"
-    },
-    {
-      "id": "log-mx2pbo11-54c774",
-      "ts": "2026-11-30T03:21:34.309Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx2p0d4q-48cd86",
-      "ts": "2026-11-30T03:12:46.970Z",
-      "level": "warning",
-      "actor": "admin",
-      "action": "delete_lab_schedule",
-      "target": "Lab TJKT",
-      "detail": "Senin 07:00-09:30 dihapus"
-    },
-    {
-      "id": "log-mx2p0bkk-3a8040",
-      "ts": "2026-11-30T03:12:44.948Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "edit_lab_schedule",
-      "target": "Lab TJKT",
-      "detail": "Senin 07:00-09:30 · XII TJKT 1"
-    },
-    {
-      "id": "log-mx2p09l3-518620",
-      "ts": "2026-11-30T03:12:42.375Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "add_lab_schedule",
-      "target": "Lab TJKT",
-      "detail": "Senin 10:00-11:30 · XI RPL 2"
-    },
-    {
-      "id": "log-mx2p06yf-62f0de",
-      "ts": "2026-11-30T03:12:38.967Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "return_loan",
-      "target": "AP Staff Room",
-      "detail": "Dikembalikan oleh Siswa E2E"
-    },
-    {
-      "id": "log-mx2p05e5-fe58d6",
-      "ts": "2026-11-30T03:12:36.941Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "add_loan",
-      "target": "AP Staff Room",
-      "detail": "2x dipinjam Siswa E2E (XI TJKT 1)"
-    },
-    {
-      "id": "log-mx2oy66b-79b66d",
-      "ts": "2026-11-30T03:11:04.643Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx2n9v28-7afd92",
-      "ts": "2026-11-30T02:24:10.880Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx2muezj-1cec5c",
-      "ts": "2026-11-30T02:12:10.207Z",
-      "level": "info",
-      "actor": "guru",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai guru"
-    },
-    {
-      "id": "log-mx2muewb-cce65c",
-      "ts": "2026-11-30T02:12:10.091Z",
-      "level": "warning",
-      "actor": "admin",
-      "action": "delete_loan",
-      "target": "Tang Crimping RJ45",
-      "detail": "Riwayat pinjam Uji Coba dihapus"
-    },
-    {
-      "id": "log-mx2muew6-d516be",
-      "ts": "2026-11-30T02:12:10.086Z",
-      "level": "warning",
-      "actor": "admin",
-      "action": "delete_lab_schedule",
-      "target": "Lab RPL",
-      "detail": "Kamis 13:00-15:00 dihapus"
-    },
-    {
-      "id": "log-mx2muew1-525854",
-      "ts": "2026-11-30T02:12:10.081Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "add_lab_schedule",
-      "target": "Lab RPL",
-      "detail": "Kamis 13:00-15:00 · XI RPL 2"
-    },
-    {
-      "id": "log-mx2muevv-68e4e1",
-      "ts": "2026-11-30T02:12:10.075Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "return_loan",
-      "target": "Tang Crimping RJ45",
-      "detail": "Dikembalikan oleh Uji Coba"
-    },
-    {
-      "id": "log-mx2muevo-4f0390",
-      "ts": "2026-11-30T02:12:10.068Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "add_loan",
-      "target": "Tang Crimping RJ45",
-      "detail": "2x dipinjam Uji Coba (X TJKT 1)"
-    },
-    {
-      "id": "log-mx2mueup-727b36",
-      "ts": "2026-11-30T02:12:10.033Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx2lnxqa-a05ce8",
-      "ts": "2026-11-30T01:39:08.290Z",
-      "level": "warning",
-      "actor": "guru",
-      "action": "exam_mode",
-      "target": "Lab Computer",
-      "detail": "Mode ujian diaktifkan"
-    },
-    {
-      "id": "log-mx2lnke2-15509a",
-      "ts": "2026-11-30T01:38:51.002Z",
-      "level": "info",
-      "actor": "guru",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai guru"
-    },
-    {
-      "id": "log-mx2lm8eq-518fc3",
-      "ts": "2026-11-30T01:37:48.818Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Lab TJKT 1",
-      "detail": "Posisi peta (22.99%, 28.38%) · zona lab"
-    },
-    {
-      "id": "log-mx2lm6p7-6886ab",
-      "ts": "2026-11-30T01:37:46.603Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Lab Multimedia",
-      "detail": "Posisi peta (35.28%, 24.57%) · zona lab"
-    },
-    {
-      "id": "log-mx2lm4xg-cd7b54",
-      "ts": "2026-11-30T01:37:44.308Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Lab Computer",
-      "detail": "Posisi peta (58.92%, 25.17%) · zona lab"
-    },
-    {
-      "id": "log-mx2llrcg-b39d9c",
-      "ts": "2026-11-30T01:37:26.704Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1yntvc-e8014b",
-      "ts": "2026-11-29T14:55:12.120Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1ww4i8-a979a4",
-      "ts": "2026-11-29T14:05:39.920Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1v5bcx-879bbc",
-      "ts": "2026-11-29T13:16:49.474Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1ux8ul-b3ebb2",
-      "ts": "2026-11-29T13:10:32.973Z",
-      "level": "info",
-      "actor": "guru",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai guru"
-    },
-    {
-      "id": "log-mx1ux8rj-cfe2a5",
-      "ts": "2026-11-29T13:10:32.863Z",
-      "level": "warning",
-      "actor": "admin",
-      "action": "delete_ap",
-      "target": "AP Verify Switch",
-      "detail": "AP 192.168.99.250 dihapus"
-    },
-    {
-      "id": "log-mx1ux8r2-3a66f7",
-      "ts": "2026-11-29T13:10:32.846Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap",
-      "target": "AP Verify Switch",
-      "detail": "Data AP diperbarui (192.168.99.250)"
-    },
-    {
-      "id": "log-mx1ux8qw-3c5f2f",
-      "ts": "2026-11-29T13:10:32.840Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "add_ap",
-      "target": "AP Verify Switch",
-      "detail": "AP baru 192.168.99.250 · Lab Verify"
-    },
-    {
-      "id": "log-mx1ux8q5-2266f8",
-      "ts": "2026-11-29T13:10:32.813Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1nx2c0-ddf0f3",
-      "ts": "2026-11-29T09:54:27.216Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Lab RPL 1",
-      "detail": "Posisi peta (42.91%, 24.68%) · zona lab"
-    },
-    {
-      "id": "log-mx1nwja7-886282",
-      "ts": "2026-11-29T09:54:02.528Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1n1z23-6be75b",
-      "ts": "2026-11-29T09:30:16.635Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Lab TJKT 1",
-      "detail": "Posisi peta (21.66%, 12.18%) · zona lab"
-    },
-    {
-      "id": "log-mx1n1z1s-0f59c6",
-      "ts": "2026-11-29T09:30:16.624Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Lab TJKT 1",
-      "detail": "Posisi peta (37.37%, 61.61%) · zona lab"
-    },
-    {
-      "id": "log-mx1n1z0o-bf1305",
-      "ts": "2026-11-29T09:30:16.584Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1mv946-8c309d",
-      "ts": "2026-11-29T09:25:03.078Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1l1v6j-a24eb2",
-      "ts": "2026-11-29T08:34:12.379Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1ka0lv-d386f1",
-      "ts": "2026-11-29T08:12:33.043Z",
-      "level": "info",
-      "actor": "guru",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai guru"
-    },
-    {
-      "id": "log-mx1ka0iy-a9785c",
-      "ts": "2026-11-29T08:12:32.938Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "import_inventory_from_ap",
-      "target": "Access Points",
-      "detail": "7 barang diimpor, 1 duplikat dilewati"
-    },
-    {
-      "id": "log-mx1ka0is-4d357b",
-      "ts": "2026-11-29T08:12:32.932Z",
-      "level": "warning",
-      "actor": "admin",
-      "action": "delete_inventory",
-      "target": "INV-TEST-001",
-      "detail": "Barang Uji Backend dihapus"
-    },
-    {
-      "id": "log-mx1ka0in-a1f238",
-      "ts": "2026-11-29T08:12:32.927Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_inventory_status",
-      "target": "INV-TEST-001",
-      "detail": "Status Dipinjam -> Perbaikan"
-    },
-    {
-      "id": "log-mx1ka0i6-d4b1f9",
-      "ts": "2026-11-29T08:12:32.910Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "edit_inventory",
-      "target": "INV-TEST-001",
-      "detail": "Barang Uji Backend diperbarui · 5 Pcs · Lab RPL"
-    },
-    {
-      "id": "log-mx1ka0i1-0c233f",
-      "ts": "2026-11-29T08:12:32.905Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "add_inventory",
-      "target": "INV-TEST-001",
-      "detail": "Barang Uji Backend · 2 Pcs · Lab RPL"
-    },
-    {
-      "id": "log-mx1ka0hb-bf7f9e",
-      "ts": "2026-11-29T08:12:32.879Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1gfxo6-57c03c",
-      "ts": "2026-11-29T06:25:10.710Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Lab RPL 1",
-      "detail": "Posisi peta (43.81%, 14.91%) · zona lab"
-    },
-    {
-      "id": "log-mx1gfvy4-439d17",
-      "ts": "2026-11-29T06:25:08.476Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Lab Multimedia",
-      "detail": "Posisi peta (36.32%, 8.25%) · zona lab"
-    },
-    {
-      "id": "log-mx1gffpa-6645ea",
-      "ts": "2026-11-29T06:24:47.422Z",
-      "level": "warning",
-      "actor": "admin",
-      "action": "exam_mode",
-      "target": "OFF",
-      "detail": "Mode ujian dimatikan"
-    },
-    {
-      "id": "log-mx1gf8lv-47f6a8",
-      "ts": "2026-11-29T06:24:38.227Z",
-      "level": "warning",
-      "actor": "admin",
-      "action": "exam_mode",
-      "target": "Lab Computer",
-      "detail": "Mode ujian diaktifkan"
-    },
-    {
-      "id": "log-mx1gewed-d6d772",
-      "ts": "2026-11-29T06:24:22.405Z",
-      "level": "warning",
-      "actor": "admin",
-      "action": "exam_mode",
-      "target": "OFF",
-      "detail": "Mode ujian dimatikan"
-    },
-    {
-      "id": "log-mx1gej3o-833a7d",
-      "ts": "2026-11-29T06:24:05.172Z",
-      "level": "warning",
-      "actor": "admin",
-      "action": "exam_mode",
-      "target": "Admin Office",
-      "detail": "Mode ujian diaktifkan"
-    },
-    {
-      "id": "log-mx1gdwoi-aeaec3",
-      "ts": "2026-11-29T06:23:36.114Z",
-      "level": "info",
-      "actor": "guru",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai guru"
-    },
-    {
-      "id": "log-mx1f6zmw-5ff7e2",
-      "ts": "2026-11-29T05:50:13.736Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Lab TJKT 1",
-      "detail": "Posisi peta (21.66%, 12.18%) · zona lab"
-    },
-    {
-      "id": "log-mx1f6y3w-e5fb95",
-      "ts": "2026-11-29T05:50:11.756Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Lab Multimedia",
-      "detail": "Posisi peta (37.41%, 12.18%) · zona lab"
-    },
-    {
-      "id": "log-mx1f6umh-270133",
-      "ts": "2026-11-29T05:50:07.241Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Library",
-      "detail": "Posisi peta (61.15%, 56.34%) · zona library"
-    },
-    {
-      "id": "log-mx1f6sg4-1d70dd",
-      "ts": "2026-11-29T05:50:04.420Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Lab Computer",
-      "detail": "Posisi peta (57.09%, 23.37%) · zona lab"
-    },
-    {
-      "id": "log-mx1f4sz8-e956a5",
-      "ts": "2026-11-29T05:48:31.796Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1f4llp-450efc",
-      "ts": "2026-11-29T05:48:22.237Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1exltd-8e0265",
-      "ts": "2026-11-29T05:42:55.921Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1eq0y3-b7207f",
-      "ts": "2026-11-29T05:37:02.283Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1elw2e-57f05a",
-      "ts": "2026-11-29T05:33:49.334Z",
-      "level": "warning",
-      "actor": "admin",
-      "action": "delete_ap",
-      "target": "AP Uji Maps",
-      "detail": "AP 192.168.99.250 dihapus"
-    },
-    {
-      "id": "log-mx1elw1w-7cc571",
-      "ts": "2026-11-29T05:33:49.316Z",
-      "level": "info",
-      "actor": "guru",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai guru"
-    },
-    {
-      "id": "log-mx1elvyx-24ef1c",
-      "ts": "2026-11-29T05:33:49.209Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP Uji Maps",
-      "detail": "Posisi peta (61.5%, 44.25%) · zona lab"
-    },
-    {
-      "id": "log-mx1elvyq-fc6d56",
-      "ts": "2026-11-29T05:33:49.202Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "add_ap",
-      "target": "AP Uji Maps",
-      "detail": "AP baru 192.168.99.250 · Lab Uji"
-    },
-    {
-      "id": "log-mx1elvxp-ef4b3c",
-      "ts": "2026-11-29T05:33:49.166Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1ehbhg-10dc4e",
-      "ts": "2026-11-29T05:30:16.036Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1efu8m-7f3ed7",
-      "ts": "2026-11-29T05:29:07.030Z",
-      "level": "info",
-      "actor": "guru",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai guru"
-    },
-    {
-      "id": "log-mx1efiid-e03b04",
-      "ts": "2026-11-29T05:28:51.829Z",
-      "level": "warning",
-      "actor": "admin",
-      "action": "delete_ap",
-      "target": "AP-BROWSER-TEST",
-      "detail": "AP 192.168.10.248 dihapus"
-    },
-    {
-      "id": "log-mx1ef905-ad027f",
-      "ts": "2026-11-29T05:28:39.509Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP-BROWSER-TEST",
-      "detail": "Posisi peta (39.92%, 55.24%) · zona lab"
-    },
-    {
-      "id": "log-mx1eey7g-89634c",
-      "ts": "2026-11-29T05:28:25.516Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "add_ap",
-      "target": "AP-BROWSER-TEST",
-      "detail": "AP baru 192.168.10.248 · Lab Uji"
-    },
-    {
-      "id": "log-mx1edq24-3ea288",
-      "ts": "2026-11-29T05:27:28.300Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1ecctg-67e4a1",
-      "ts": "2026-11-29T05:26:24.484Z",
-      "level": "warning",
-      "actor": "admin",
-      "action": "delete_ap",
-      "target": "AP-TEST-VERIFY",
-      "detail": "AP 192.168.10.249 dihapus"
-    },
-    {
-      "id": "log-mx1eccta-14c10b",
-      "ts": "2026-11-29T05:26:24.478Z",
-      "level": "info",
-      "actor": "guru",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai guru"
-    },
-    {
-      "id": "log-mx1eccqp-9f0436",
-      "ts": "2026-11-29T05:26:24.385Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "update_ap_position",
-      "target": "AP-TEST-VERIFY",
-      "detail": "Posisi peta (55.12%, 44.34%) · zona main"
-    },
-    {
-      "id": "log-mx1eccqk-a01a3f",
-      "ts": "2026-11-29T05:26:24.380Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "add_ap",
-      "target": "AP-TEST-VERIFY",
-      "detail": "AP baru 192.168.10.249 · Lab Uji"
-    },
-    {
-      "id": "log-mx1eccpx-778d92",
-      "ts": "2026-11-29T05:26:24.357Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1dyjc5-c00705",
-      "ts": "2026-11-29T05:15:39.749Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1dliti-3c7812",
-      "ts": "2026-11-29T05:05:32.550Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1c0d8e-71173f",
-      "ts": "2026-11-29T04:21:05.918Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx1allc0-3e2f63",
-      "ts": "2026-11-29T03:41:36.960Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx0lxw3u-5f0ff6",
-      "ts": "2026-11-28T16:11:20.394Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "net_wol",
-      "target": "AA:BB:CC:DD:EE:FF",
-      "detail": "{\"ok\":true,\"mac\":\"AA:BB:CC:DD:EE:FF\",\"target\":\"255.255.255.255:9\",\"source\":\"live\",\"note\":\"Magic packet terkirim; WoL tidak memberi konfirmasi status PC.\"}"
-    },
-    {
-      "id": "log-mx0lxw3p-eee752",
-      "ts": "2026-11-28T16:11:20.389Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "net_port",
-      "target": "127.0.0.1",
-      "detail": "{\"host\":\"127.0.0.1\",\"port\":8098,\"ms\":2,\"source\":\"live\",\"ok\":true,\"state\":\"open\"}"
-    },
-    {
-      "id": "log-mx0lxw3j-caf233",
-      "ts": "2026-11-28T16:11:20.383Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "net_ping",
-      "target": "127.0.0.1",
-      "detail": "{\"ok\":true,\"host\":\"127.0.0.1\",\"latencyMs\":1,\"durationMs\":51,\"output\":\"Pinging 127.0.0.1 with 32 bytes of data:\\r\\nReply from 127.0.0.1: bytes=32 time<1ms TTL=128\\r\\n\\r\\nPing statistics for 127.0.0.1:\\"
-    },
-    {
-      "id": "log-mx0lxw1u-153a7e",
-      "ts": "2026-11-28T16:11:20.322Z",
-      "level": "info",
-      "actor": "guru",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai guru"
-    },
-    {
-      "id": "log-mx0lxvy5-86ceb7",
-      "ts": "2026-11-28T16:11:20.189Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx0lxttp-9453d6",
-      "ts": "2026-11-28T16:11:17.437Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx0lqk18-3f4c48",
-      "ts": "2026-11-28T16:05:38.156Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "scan_all",
-      "target": "8 AP",
-      "detail": "Scan simulasi selesai dalam 0 ms"
-    },
-    {
-      "id": "log-mx0lpbhr-dcf382",
-      "ts": "2026-11-28T16:04:40.431Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx0lopyd-7b32f2",
-      "ts": "2026-11-28T16:04:12.517Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "net_wol",
-      "target": "AA:BB:CC:DD:EE:FF",
-      "detail": "{\"ok\":true,\"mac\":\"AA:BB:CC:DD:EE:FF\",\"target\":\"255.255.255.255:9\",\"source\":\"live\",\"note\":\"Magic packet terkirim; WoL tidak memberi konfirmasi status PC.\"}"
-    },
-    {
-      "id": "log-mx0lopy5-f43b6d",
-      "ts": "2026-11-28T16:04:12.509Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "net_port",
-      "target": "127.0.0.1",
-      "detail": "{\"host\":\"127.0.0.1\",\"port\":8098,\"ms\":2,\"source\":\"live\",\"ok\":true,\"state\":\"open\"}"
-    },
-    {
-      "id": "log-mx0lopxz-43330d",
-      "ts": "2026-11-28T16:04:12.503Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "net_ping",
-      "target": "127.0.0.1",
-      "detail": "{\"ok\":true,\"host\":\"127.0.0.1\",\"latencyMs\":1,\"durationMs\":38,\"output\":\"Pinging 127.0.0.1 with 32 bytes of data:\\r\\nReply from 127.0.0.1: bytes=32 time<1ms TTL=128\\r\\n\\r\\nPing statistics for 127.0.0.1:\\"
-    },
-    {
-      "id": "log-mx0lopwq-3714a0",
-      "ts": "2026-11-28T16:04:12.458Z",
-      "level": "info",
-      "actor": "guru",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai guru"
-    },
-    {
-      "id": "log-mx0lopuz-954501",
-      "ts": "2026-11-28T16:04:12.395Z",
-      "level": "info",
-      "actor": "admin",
-      "action": "login",
-      "target": "server",
-      "detail": "Login sebagai admin"
-    },
-    {
-      "id": "log-mx0l0ov6-3cfa36",
-      "ts": 1795875331026,
-      "level": "warning",
-      "actor": "system",
-      "action": "ap_offline",
-      "target": "AP Lab Multimedia",
-      "detail": "AP tidak merespons selama 3 siklus polling"
-    },
-    {
-      "id": "log-mx0l0ov7-f93866",
-      "ts": 1795877131026,
-      "level": "info",
-      "actor": "admin",
-      "action": "maintenance",
-      "target": "AP Lab Computer",
-      "detail": "Tiket maintenance dibuat: adaptor PoE lemah"
-    },
-    {
-      "id": "log-mx0l0ov7-5367ae",
-      "ts": 1795879831026,
-      "level": "info",
-      "actor": "system",
-      "action": "login",
-      "target": "server",
-      "detail": "Server lokal dijalankan"
     }
   ],
-  "tickets": [
-    {
-      "id": "tkt-mx0l0ov7-b8130a",
-      "apId": "ap-comp-01",
-      "issue": "PoE",
-      "technician": "Pak Andi",
-      "startDate": "2026-11-27",
-      "status": "in_progress",
-      "notes": "Menunggu adaptor PoE pengganti",
-      "createdAt": "2026-11-28T15:45:31.363Z"
-    }
-  ],
+  "tickets": [],
   "settings": {
     "networkMode": "simulation",
     "pollingInterval": 15,
@@ -1648,6 +1041,74 @@
   },
   "inventory": [
     {
+      "id": "inv-my89v1wv-14955a",
+      "code": "INV-AP-006",
+      "name": "AP Admin Office",
+      "category": "Access Point",
+      "brand": "Ubiquiti U6-Pro",
+      "serialNumber": "AA:BB:CC:10:06:01",
+      "qty": 1,
+      "unit": "Unit",
+      "location": "Admin Office",
+      "condition": "Baik",
+      "status": "Terpasang",
+      "pic": "",
+      "acquiredAt": "2026-12-29",
+      "notes": "Impor dari AP 192.168.10.61",
+      "updatedAt": "2026-12-29T05:35:04.303Z"
+    },
+    {
+      "id": "inv-my89v1wu-855ac6",
+      "code": "INV-AP-005",
+      "name": "AP Canteen",
+      "category": "Access Point",
+      "brand": "TP-Link EAP225",
+      "serialNumber": "AA:BB:CC:10:05:01",
+      "qty": 1,
+      "unit": "Unit",
+      "location": "Canteen",
+      "condition": "Baik",
+      "status": "Terpasang",
+      "pic": "",
+      "acquiredAt": "2026-12-29",
+      "notes": "Impor dari AP 192.168.10.51",
+      "updatedAt": "2026-12-29T05:35:04.303Z"
+    },
+    {
+      "id": "inv-my89v1wu-d5235e",
+      "code": "INV-AP-002",
+      "name": "AP Lab RPL 1",
+      "category": "Access Point",
+      "brand": "Ubiquiti U6-Lite",
+      "serialNumber": "AA:BB:CC:10:02:01",
+      "qty": 1,
+      "unit": "Unit",
+      "location": "Lab RPL",
+      "condition": "Baik",
+      "status": "Terpasang",
+      "pic": "",
+      "acquiredAt": "2026-12-29",
+      "notes": "Impor dari AP 192.168.10.21",
+      "updatedAt": "2026-12-29T05:35:04.302Z"
+    },
+    {
+      "id": "inv-my89v1ws-19a6f3",
+      "code": "INV-AP-001",
+      "name": "AP Lab TJKT 1",
+      "category": "Access Point",
+      "brand": "MikroTik cAP ac",
+      "serialNumber": "AA:BB:CC:10:01:01",
+      "qty": 1,
+      "unit": "Unit",
+      "location": "Lab TJKT",
+      "condition": "Baik",
+      "status": "Terpasang",
+      "pic": "",
+      "acquiredAt": "2026-12-29",
+      "notes": "Impor dari AP 192.168.10.11",
+      "updatedAt": "2026-12-29T05:35:04.302Z"
+    },
+    {
       "id": "inv-mx1ka0iy-87a8ad",
       "code": "INV-AP-008",
       "name": "AP Staff Room",
@@ -1679,40 +1140,6 @@
       "pic": "",
       "acquiredAt": "2026-11-29",
       "notes": "Impor dari AP 192.168.10.71",
-      "updatedAt": "2026-11-29T08:12:32.938Z"
-    },
-    {
-      "id": "inv-mx1ka0iy-d0ee7c",
-      "code": "INV-AP-006",
-      "name": "AP Admin Office",
-      "category": "Access Point",
-      "brand": "Ubiquiti U6-Pro",
-      "serialNumber": "AA:BB:CC:10:06:01",
-      "qty": 1,
-      "unit": "Unit",
-      "location": "Admin Office",
-      "condition": "Baik",
-      "status": "Terpasang",
-      "pic": "",
-      "acquiredAt": "2026-11-29",
-      "notes": "Impor dari AP 192.168.10.61",
-      "updatedAt": "2026-11-29T08:12:32.938Z"
-    },
-    {
-      "id": "inv-mx1ka0iy-d9ff99",
-      "code": "INV-AP-005",
-      "name": "AP Canteen",
-      "category": "Access Point",
-      "brand": "TP-Link EAP225",
-      "serialNumber": "AA:BB:CC:10:05:01",
-      "qty": 1,
-      "unit": "Unit",
-      "location": "Canteen",
-      "condition": "Baik",
-      "status": "Terpasang",
-      "pic": "",
-      "acquiredAt": "2026-11-29",
-      "notes": "Impor dari AP 192.168.10.51",
       "updatedAt": "2026-11-29T08:12:32.938Z"
     },
     {
@@ -1748,159 +1175,6 @@
       "acquiredAt": "2026-11-29",
       "notes": "Impor dari AP 192.168.10.31",
       "updatedAt": "2026-11-29T08:12:32.938Z"
-    },
-    {
-      "id": "inv-mx1ka0iy-5ef623",
-      "code": "INV-AP-002",
-      "name": "AP Lab RPL 1",
-      "category": "Access Point",
-      "brand": "Ubiquiti U6-Lite",
-      "serialNumber": "AA:BB:CC:10:02:01",
-      "qty": 1,
-      "unit": "Unit",
-      "location": "Lab RPL",
-      "condition": "Baik",
-      "status": "Terpasang",
-      "pic": "",
-      "acquiredAt": "2026-11-29",
-      "notes": "Impor dari AP 192.168.10.21",
-      "updatedAt": "2026-11-29T08:12:32.938Z"
-    },
-    {
-      "id": "inv-001",
-      "code": "INV-AP-001",
-      "name": "Access Point Lab TJKT",
-      "category": "Access Point",
-      "brand": "MikroTik cAP ac",
-      "serialNumber": "AA:BB:CC:10:01:01",
-      "qty": 1,
-      "unit": "Unit",
-      "location": "Lab TJKT",
-      "condition": "Baik",
-      "status": "Terpasang",
-      "pic": "Pak Andi",
-      "acquiredAt": "2024-07-15",
-      "notes": "AP utama lab TJKT",
-      "updatedAt": "2026-11-29T08:12:31.706Z"
-    },
-    {
-      "id": "inv-002",
-      "code": "INV-SW-001",
-      "name": "Switch PoE 24-Port",
-      "category": "Perangkat Jaringan",
-      "brand": "Cisco CBS350-24P",
-      "serialNumber": "SW-POE-001",
-      "qty": 1,
-      "unit": "Unit",
-      "location": "Lab TJKT",
-      "condition": "Baik",
-      "status": "Terpasang",
-      "pic": "Pak Andi",
-      "acquiredAt": "2023-08-12",
-      "notes": "Distribusi PoE lab TJKT",
-      "updatedAt": "2026-11-29T08:12:31.706Z"
-    },
-    {
-      "id": "inv-003",
-      "code": "INV-RTR-001",
-      "name": "Router MikroTik RB4011",
-      "category": "Perangkat Jaringan",
-      "brand": "MikroTik RB4011",
-      "serialNumber": "RB4011-001",
-      "qty": 1,
-      "unit": "Unit",
-      "location": "Gudang IT",
-      "condition": "Baik",
-      "status": "Tersedia",
-      "pic": "",
-      "acquiredAt": "2023-06-20",
-      "notes": "Cadangan router backbone",
-      "updatedAt": "2026-11-29T08:12:31.706Z"
-    },
-    {
-      "id": "inv-004",
-      "code": "INV-KBL-001",
-      "name": "Kabel UTP Cat6 (Roll)",
-      "category": "Kabel & Aksesoris",
-      "brand": "Belden",
-      "serialNumber": "KBL-CAT6-001",
-      "qty": 3,
-      "unit": "Roll",
-      "location": "Gudang IT",
-      "condition": "Baik",
-      "status": "Tersedia",
-      "pic": "",
-      "acquiredAt": "2024-02-05",
-      "notes": "Stok instalasi jaringan",
-      "updatedAt": "2026-11-29T08:12:31.706Z"
-    },
-    {
-      "id": "inv-005",
-      "code": "INV-TNG-001",
-      "name": "Tang Crimping RJ45",
-      "category": "Alat Praktik",
-      "brand": "Tekiro",
-      "serialNumber": "TNG-RJ45-001",
-      "qty": 4,
-      "unit": "Pcs",
-      "location": "Lab RPL",
-      "condition": "Baik",
-      "status": "Tersedia",
-      "pic": "",
-      "acquiredAt": "2024-01-10",
-      "notes": "Alat praktik siswa",
-      "updatedAt": "2026-11-29T08:12:31.706Z"
-    },
-    {
-      "id": "inv-006",
-      "code": "INV-PC-001",
-      "name": "PC Lab Computer 01",
-      "category": "Komputer/PC",
-      "brand": "Lenovo ThinkCentre M720q",
-      "serialNumber": "PC-COMP-001",
-      "qty": 1,
-      "unit": "Unit",
-      "location": "Lab Computer",
-      "condition": "Rusak Ringan",
-      "status": "Perbaikan",
-      "pic": "Pak Andi",
-      "acquiredAt": "2023-07-17",
-      "notes": "Power supply lemah",
-      "updatedAt": "2026-11-29T08:12:31.706Z"
-    },
-    {
-      "id": "inv-007",
-      "code": "INV-PRJ-001",
-      "name": "Proyektor Epson EB-X06",
-      "category": "Lainnya",
-      "brand": "Epson",
-      "serialNumber": "PRJ-EBX06-001",
-      "qty": 1,
-      "unit": "Unit",
-      "location": "Lab Multimedia",
-      "condition": "Baik",
-      "status": "Terpasang",
-      "pic": "",
-      "acquiredAt": "2024-03-01",
-      "notes": "Proyektor pembelajaran",
-      "updatedAt": "2026-11-29T08:12:31.706Z"
-    },
-    {
-      "id": "inv-008",
-      "code": "INV-UPS-001",
-      "name": "UPS APC Back-UPS 650VA",
-      "category": "Perangkat Jaringan",
-      "brand": "APC",
-      "serialNumber": "UPS-650-001",
-      "qty": 1,
-      "unit": "Unit",
-      "location": "Admin Office",
-      "condition": "Baik",
-      "status": "Terpasang",
-      "pic": "",
-      "acquiredAt": "2024-04-11",
-      "notes": "Backup daya perangkat admin",
-      "updatedAt": "2026-11-29T08:12:31.706Z"
     }
   ],
   "loans": [

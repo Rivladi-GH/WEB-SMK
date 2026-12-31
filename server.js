@@ -410,8 +410,10 @@ function currentUser(req) {
     return state.users.find((u) => u.id === session.userId) || null;
 }
 
+const ASSIGNABLE_PAGES = ['dashboard', 'aps', 'topology', 'inventory', 'lab_loans', 'clients', 'exam', 'security', 'blockweb', 'logs'];
+
 function publicUser(user) {
-    return { id: user.id, username: user.username, name: user.name, role: user.role };
+    return { id: user.id, username: user.username, name: user.name, role: user.role, pages: Array.isArray(user.pages) ? user.pages : null };
 }
 
 function requireAuth(req, res) {
@@ -737,7 +739,7 @@ function assertClientUnique(c, selfId) {
 
 async function handleAction(user, action, payload = {}) {
     const actor = user.username;
-    const adminOnly = ['add_ap', 'update_ap', 'update_ap_position', 'delete_ap', 'reboot_ap', 'discover', 'scan_aps', 'kick_client', 'block_client', 'unblock_client', 'add_client', 'update_client', 'delete_client', 'add_profile', 'update_profile', 'delete_profile', 'add_hotspot_user', 'update_hotspot_user', 'delete_hotspot_user', 'generate_hotspot_users', 'hotspot_login', 'hotspot_logout', 'update_settings', 'add_ticket', 'update_ticket', 'security_scan', 'add_web_block', 'remove_web_block', 'toggle_web_block', 'add_user', 'update_user_role', 'delete_user', 'clear_logs', 'add_inventory', 'edit_inventory', 'delete_inventory', 'update_inventory_status', 'import_inventory_from_ap', 'add_loan', 'return_loan', 'delete_loan', 'add_lab_schedule', 'edit_lab_schedule', 'delete_lab_schedule'];
+    const adminOnly = ['add_ap', 'update_ap', 'update_ap_position', 'delete_ap', 'reboot_ap', 'discover', 'scan_aps', 'kick_client', 'block_client', 'unblock_client', 'add_client', 'update_client', 'delete_client', 'add_profile', 'update_profile', 'delete_profile', 'add_hotspot_user', 'update_hotspot_user', 'delete_hotspot_user', 'generate_hotspot_users', 'hotspot_login', 'hotspot_logout', 'update_settings', 'add_ticket', 'update_ticket', 'security_scan', 'add_web_block', 'remove_web_block', 'toggle_web_block', 'add_user', 'update_user_role', 'update_user_pages', 'delete_user', 'clear_logs', 'add_inventory', 'edit_inventory', 'delete_inventory', 'update_inventory_status', 'import_inventory_from_ap', 'add_loan', 'return_loan', 'delete_loan', 'add_lab_schedule', 'edit_lab_schedule', 'delete_lab_schedule'];
     const tuAllowed = ['add_inventory', 'edit_inventory', 'delete_inventory', 'update_inventory_status', 'import_inventory_from_ap', 'add_loan', 'return_loan', 'delete_loan', 'add_lab_schedule', 'edit_lab_schedule', 'delete_lab_schedule'];
     if (adminOnly.includes(action) && user.role !== 'admin' && !(user.role === 'tu' && tuAllowed.includes(action))) {
         return { status: 403, body: { ok: false, error: user.role === 'tu' ? 'Akses ditolak: Staf TU hanya boleh inventaris & peminjaman lab.' : 'Akses ditolak: hanya Admin/Teknisi.' } };
@@ -1223,6 +1225,17 @@ async function handleAction(user, action, payload = {}) {
             addLog('warning', actor, 'update_user_role', target.username, `Role menjadi ${role}`);
             await save();
             return { body: { ok: true, message: 'Role diperbarui.' } };
+        }
+        case 'update_user_pages': {
+            const target = state.users.find((u) => u.id === payload.id);
+            if (!target) throw new Error('Pengguna tidak ditemukan.');
+            const raw = Array.isArray(payload.pages) ? payload.pages : [];
+            const pages = ASSIGNABLE_PAGES.filter((pg) => raw.includes(pg));
+            if (!pages.includes('dashboard')) pages.unshift('dashboard');
+            target.pages = pages;
+            addLog('warning', actor, 'update_user_pages', target.username, `Akses: ${pages.join(', ')}`);
+            await save();
+            return { body: { ok: true, message: 'Akses halaman diperbarui.' } };
         }
         case 'delete_user': {
             if (payload.id === user.id) throw new Error('Tidak bisa menghapus akun sendiri.');

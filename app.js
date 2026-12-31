@@ -202,8 +202,7 @@ function initTheme() {
 }
 
 function updateThemeIcons(theme) {
-    const isDark = theme === 'dark';
-    // CSS handles icon visibility via [data-theme] selectors
+    document.getElementById('themeBtn')?.setAttribute('aria-checked', theme === 'dark');
 }
 
 function toggleTheme() {
@@ -265,7 +264,7 @@ function showApp(loggedIn) {
 const ROLE_LABEL = { admin: 'Admin / Teknisi', tu: 'Staf TU', guru: 'Guru / Pengawas' };
 const ROLE_PAGES = { tu: ['dashboard', 'exam', 'inventory', 'topology', 'lab_loans'], guru: ['dashboard', 'exam', 'inventory', 'topology', 'lab_loans'] };
 function roleLabel(role) { return ROLE_LABEL[role] || ROLE_LABEL.guru; }
-function pagesFor(role) { return role === 'admin' ? null : (ROLE_PAGES[role] || ROLE_PAGES.guru); }
+function pagesFor(role, pages) { if (role === 'admin') return null; return Array.isArray(pages) && pages.length ? pages : (ROLE_PAGES[role] || ROLE_PAGES.guru); }
 function canManageAssets() { return ['admin', 'tu'].includes(currentUser?.role); }
 
 function applyRoleUI() {
@@ -287,7 +286,7 @@ function applyRoleUI() {
     });
 
     // Batasi halaman per role: Staf TU (inventaris + peminjaman lab) & Guru
-    const allowed = pagesFor(currentUser?.role);
+    const allowed = pagesFor(currentUser?.role, currentUser?.pages);
     if (allowed) {
         $$('.nav-item').forEach(item => {
             if (!allowed.includes(item.dataset.page)) item.style.display = 'none';
@@ -318,7 +317,7 @@ let currentPage = 'dashboard';
 
 function navigate(page) {
     if (!currentUser) return;
-    const allowed = pagesFor(currentUser.role);
+    const allowed = pagesFor(currentUser.role, currentUser.pages);
     if (allowed && !allowed.includes(page)) {
         showToast('Akses ditolak', 'error', `Halaman ini tidak terbuka untuk ${roleLabel(currentUser.role)}`);
         return;
@@ -401,6 +400,7 @@ async function doPoll() {
         if (mapInteracting) return;
         if (currentPage === 'inventory') return;
         if (currentPage === 'lab_loans') return;
+        if (currentPage === 'settings') return;
         if (currentPage === 'dashboard') renderDashboardContent(state);
         else if (currentPage === 'topology') { if (!modalOpen && !typing) renderTopologyContent(state); }
         else if (!modalOpen && !typing && !(currentPage === 'aps' && mapMode !== 'view')) await renderPage(currentPage, true);
@@ -2345,6 +2345,8 @@ function renderLogsContent(state) {
    Settings & Users page
    ---------------------------------------------------------------------- */
 
+let settingsTab = 'general';
+
 async function renderSettings() {
     const state = await fetchState();
     renderSettingsContent(state);
@@ -2352,6 +2354,7 @@ async function renderSettings() {
 
 function renderSettingsContent(state) {
     const isAdmin = currentUser.role === 'admin';
+    const tab = isAdmin && settingsTab === 'users' ? 'users' : 'general';
 
     els.view.innerHTML = `
         <div class="section-head">
@@ -2361,6 +2364,12 @@ function renderSettingsContent(state) {
             </div>
         </div>
 
+        <div class="lab-tabs" role="tablist">
+            <button class="lab-tab ${tab === 'general' ? 'active' : ''}" data-settings-tab="general" role="tab" aria-selected="${tab === 'general'}">Pengaturan</button>
+            ${isAdmin ? `<button class="lab-tab ${tab === 'users' ? 'active' : ''}" data-settings-tab="users" role="tab" aria-selected="${tab === 'users'}">Pengguna &amp; Akses <span class="lab-tab-count">${state.users.length}</span></button>` : ''}
+        </div>
+
+        ${tab === 'users' ? usersTabHtml(state) : `
         <div class="settings-grid">
             <section class="settings-card surface">
                 <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>Jaringan & Polling</h2>
@@ -2398,61 +2407,94 @@ function renderSettingsContent(state) {
                 ${isAdmin ? '<div class="form-actions"><button class="btn btn-primary" id="btnSaveSnmp">Simpan SNMP</button></div>' : ''}
             </section>
 
-            ${isAdmin ? `
-            <section class="settings-card surface">
-                <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Manajemen Pengguna</h2>
-                <div class="user-list" id="userList">
-                    ${state.users.map(u => `
-                        <div class="user-row" data-id="${u.id}">
-                            <div class="avatar">${escapeHtml(u.name.charAt(0).toUpperCase())}</div>
-                            <div class="user-meta" style="flex:1;">
-                                <strong>${escapeHtml(u.name)}</strong>
-                                <span>@${escapeHtml(u.username)} · ${u.role === 'admin' ? '<span class="badge badge-info">Admin</span>' : u.role === 'tu' ? '<span class="badge badge-warning">Staf TU</span>' : '<span class="badge badge-neutral">Guru</span>'}</span>
-                            </div>
-                            <select class="user-role-select" data-id="${u.id}" ${u.id === currentUser.id ? 'disabled' : ''}>
-                                <option value="admin" ${u.role==='admin'?'selected':''}>Admin / Teknisi</option>
-                                <option value="tu" ${u.role==='tu'?'selected':''}>Staf TU</option>
-                                <option value="guru" ${u.role==='guru'?'selected':''}>Guru / Pengawas</option>
-                            </select>
-                            <button class="icon-btn btn-delete-user" data-id="${u.id}" ${u.id === currentUser.id ? 'disabled' : ''} title="Hapus" aria-label="Hapus pengguna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path></svg></button>
-                        </div>
-                    `).join('')}
-                </div>
-                <div class="form-actions" style="margin-top:8px;">
-                    <button class="btn btn-primary" id="btnAddUser">Tambah Pengguna</button>
-                </div>
-            </section>
-            ` : ''}
         </div>
+        `}
     `;
 
-    // Bind settings saves
-    if (isAdmin) {
-        $('#btnSaveNetwork')?.addEventListener('click', saveNetworkSettings);
-        $('#btnSaveRouter')?.addEventListener('click', saveRouterSettings);
-        $('#btnSaveSnmp')?.addEventListener('click', saveSnmpSettings);
-        $('#btnAddUser')?.addEventListener('click', openAddUserModal);
+    $$('[data-settings-tab]').forEach(btn => btn.addEventListener('click', () => {
+        settingsTab = btn.dataset.settingsTab;
+        renderSettingsContent(state);
+    }));
 
-        $$('.user-role-select').forEach(sel => sel.addEventListener('change', async e => {
-            const id = e.target.dataset.id;
-            const role = e.target.value;
-            try {
-                const data = await apiFetch('/api/action', { method: 'POST', body: JSON.stringify({ action: 'update_user_role', payload: { id, role } }) });
-                showToast('Role diperbarui', 'success', data.message);
-                renderSettings();
-            } catch (err) { showToast('Gagal', 'error', err.message); }
-        }));
+    if (!isAdmin) return;
 
-        $$('.btn-delete-user').forEach(btn => btn.addEventListener('click', async e => {
-            const id = btn.dataset.id;
-            if (!confirm('Hapus pengguna ini?')) return;
-            try {
-                const data = await apiFetch('/api/action', { method: 'POST', body: JSON.stringify({ action: 'delete_user', payload: { id } }) });
-                showToast('Pengguna dihapus', 'success', data.message);
-                renderSettings();
-            } catch (err) { showToast('Gagal', 'error', err.message); }
-        }));
+    if (tab === 'users') {
+        bindUsersTab(state);
+        return;
     }
+
+    $('#btnSaveNetwork')?.addEventListener('click', saveNetworkSettings);
+    $('#btnSaveRouter')?.addEventListener('click', saveRouterSettings);
+    $('#btnSaveSnmp')?.addEventListener('click', saveSnmpSettings);
+}
+
+function usersTabHtml(state) {
+    return `
+        <div class="settings-grid settings-users">
+            ${state.users.map(u => {
+                const full = u.role === 'admin';
+                const current = pagesFor(u.role, u.pages) || ASSIGNABLE_PAGES.map(p => p[0]);
+                return `
+                <section class="settings-card surface user-access-card" data-id="${u.id}">
+                    <div class="user-row">
+                        <div class="avatar">${escapeHtml(u.name.charAt(0).toUpperCase())}</div>
+                        <div class="user-meta" style="flex:1;">
+                            <strong>${escapeHtml(u.name)}</strong>
+                            <span>@${escapeHtml(u.username)} · ${roleLabel(u.role)}</span>
+                        </div>
+                        <select class="user-role-select" data-id="${u.id}" ${u.id === currentUser.id ? 'disabled' : ''} aria-label="Role ${escapeHtml(u.username)}">
+                            <option value="admin" ${u.role==='admin'?'selected':''}>Admin / Teknisi</option>
+                            <option value="tu" ${u.role==='tu'?'selected':''}>Staf TU</option>
+                            <option value="guru" ${u.role==='guru'?'selected':''}>Guru / Pengawas</option>
+                        </select>
+                        <button class="icon-btn btn-delete-user" data-id="${u.id}" ${u.id === currentUser.id ? 'disabled' : ''} title="Hapus" aria-label="Hapus pengguna"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"></path></svg></button>
+                    </div>
+                    <p class="hint" style="margin:0;">Fitur yang bisa dibuka${full ? ' · Admin selalu akses penuh' : ''}</p>
+                    <div class="pages-grid">
+                        ${ASSIGNABLE_PAGES.map(([id, label]) => `<label class="pages-check"><input type="checkbox" value="${id}" ${full || current.includes(id) ? 'checked' : ''} ${full || id === 'dashboard' ? 'disabled' : ''}><span>${label}</span></label>`).join('')}
+                    </div>
+                    ${full ? '' : `<div class="form-actions"><button class="btn btn-primary btn-save-pages" data-id="${u.id}">Simpan Akses</button></div>`}
+                </section>`;
+            }).join('')}
+        </div>
+        <div class="form-actions" style="margin-top:12px;">
+            <button class="btn btn-primary" id="btnAddUser">Tambah Pengguna</button>
+        </div>
+    `;
+}
+
+function bindUsersTab(state) {
+    $('#btnAddUser')?.addEventListener('click', openAddUserModal);
+
+    $$('.user-role-select').forEach(sel => sel.addEventListener('change', async e => {
+        const id = e.target.dataset.id;
+        const role = e.target.value;
+        try {
+            const data = await apiFetch('/api/action', { method: 'POST', body: JSON.stringify({ action: 'update_user_role', payload: { id, role } }) });
+            showToast('Role diperbarui', 'success', data.message);
+            renderSettings();
+        } catch (err) { showToast('Gagal', 'error', err.message); }
+    }));
+
+    $$('.btn-delete-user').forEach(btn => btn.addEventListener('click', async () => {
+        const id = btn.dataset.id;
+        if (!confirm('Hapus pengguna ini?')) return;
+        try {
+            const data = await apiFetch('/api/action', { method: 'POST', body: JSON.stringify({ action: 'delete_user', payload: { id } }) });
+            showToast('Pengguna dihapus', 'success', data.message);
+            renderSettings();
+        } catch (err) { showToast('Gagal', 'error', err.message); }
+    }));
+
+    $$('.btn-save-pages').forEach(btn => btn.addEventListener('click', async () => {
+        const card = btn.closest('.user-access-card');
+        const pages = Array.from(card.querySelectorAll('.pages-check input:checked')).map(c => c.value);
+        try {
+            const data = await apiFetch('/api/action', { method: 'POST', body: JSON.stringify({ action: 'update_user_pages', payload: { id: btn.dataset.id, pages } }) });
+            showToast('Akses diperbarui', 'success', data.message);
+            renderSettings();
+        } catch (err) { showToast('Gagal', 'error', err.message); }
+    }));
 }
 
 async function saveNetworkSettings() {
@@ -2533,9 +2575,11 @@ function openAddUserModal() {
     });
 }
 
-/* -------------------------------------------------------------------------
-   Inventory page
-   ---------------------------------------------------------------------- */
+const ASSIGNABLE_PAGES = [
+    ['dashboard', 'Dashboard'], ['aps', 'Access Points'], ['topology', 'Topologi Jaringan'],
+    ['inventory', 'Inventaris Barang'], ['lab_loans', 'Lab & Peminjaman'], ['clients', 'Clients & Bandwidth'],
+    ['exam', 'Exam & Schedule'], ['security', 'Security & Tools'], ['blockweb', 'Block Web'], ['logs', 'Logs & Maintenance']
+];
 
 const INV_CATEGORIES = ['Perangkat Jaringan', 'Access Point', 'Komputer/PC', 'Kabel & Aksesoris', 'Alat Praktik', 'Lainnya'];
 const INV_UNITS = ['Unit', 'Pcs', 'Roll', 'Meter', 'Box'];

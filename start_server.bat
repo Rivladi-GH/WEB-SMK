@@ -4,12 +4,12 @@ echo ================================================
 echo   AP Monitoring System - Local Server
 echo ================================================
 echo.
-echo Starting PHP built-in server on port 8000...
+echo Starting Node server on port 8098...
 echo.
-echo Access the dashboard at: http://localhost:8000
+echo Access the dashboard at: http://localhost:8098
 echo Press Ctrl+C to stop the server
 echo.
 
-php -S localhost:8000 -t .
+node server.js
 
 pause
